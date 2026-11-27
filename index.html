@@ -713,7 +713,7 @@
     
     <div class="view is-active" id="view-dns" data-view="dns">
 <!-- NEW: zone not in effect banner -->
-    <div class="zone-banner" role="status">
+    <div class="zone-banner js-syra-banner" role="status" style="display:none">
       <div class="zone-banner__icon" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attention">
           <path d="M24 6L44 40H4L24 6z" fill="#F5C518" stroke="#E6A100" stroke-width="2" stroke-linejoin="round"/>
@@ -722,10 +722,31 @@
         </svg>
       </div>
       <div class="zone-banner__body">
-        <h3 class="zone-banner__title">This DNS zone is not in effect</h3>
+        <h3 class="zone-banner__title">DNS for this domain is managed in your Hosting Manager</h3>
         <p class="zone-banner__text">
-          Your domain is using different name servers, so changes made here will not take effect.
-          To use Account Manager DNS for <strong>thereisagame.com</strong>, update your name servers to ones offered by Crazy Domains.
+          This domain uses our hosting name servers, so DNS changes made here won't apply.
+          To add or update DNS records, go to your Hosting Manager.
+        </p>
+      </div>
+      <div class="zone-banner__actions">
+        <a class="zone-banner__btn" href="https://www.crazydomains.com.au/members/" target="_blank" rel="noopener">GO TO HOSTING MANAGER</a>
+        <a class="zone-banner__link" href="https://www.crazydomains.com/help/article/crazy-domains-dns-management" target="_blank" rel="noopener">WHY THIS MATTERS</a>
+      </div>
+    </div>
+
+    <div class="zone-banner js-ext-banner" role="status">
+      <div class="zone-banner__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attention">
+          <path d="M24 6L44 40H4L24 6z" fill="#F5C518" stroke="#E6A100" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 18v12" stroke="#5C4A00" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="24" cy="35" r="2.2" fill="#5C4A00"/>
+        </svg>
+      </div>
+      <div class="zone-banner__body">
+        <h3 class="zone-banner__title">DNS changes here won't apply</h3>
+        <p class="zone-banner__text">
+          Your domain uses name servers from another provider, so changes made here won't go live.
+          To make them work, update your name servers to: <strong>ns1.crazydomains.com</strong>, <strong>ns2.crazydomains.com</strong>
         </p>
       </div>
       <div class="zone-banner__actions">
@@ -838,7 +859,28 @@
 
     <div class="view" id="view-ns" data-view="ns">
       <div class="ns-page" id="name-servers">
-        <div class="zone-banner zone-banner--compact zone-banner--attention" id="ns-attention-banner" role="status">
+    <div class="zone-banner zone-banner--compact js-syra-banner" role="status" style="display:none">
+      <div class="zone-banner__icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attention">
+          <path d="M24 6L44 40H4L24 6z" fill="#F5C518" stroke="#E6A100" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M24 18v12" stroke="#5C4A00" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="24" cy="35" r="2.2" fill="#5C4A00"/>
+        </svg>
+      </div>
+      <div class="zone-banner__body">
+        <h3 class="zone-banner__title">DNS for this domain is managed in your Hosting Manager</h3>
+        <p class="zone-banner__text">
+          This domain uses our hosting name servers, so DNS changes made here won't apply.
+          To add or update DNS records, go to your Hosting Manager.
+        </p>
+      </div>
+      <div class="zone-banner__actions">
+        <a class="zone-banner__btn" href="https://www.crazydomains.com.au/members/" target="_blank" rel="noopener">GO TO HOSTING MANAGER</a>
+        <a class="zone-banner__link" href="https://www.crazydomains.com/help/article/crazy-domains-dns-management" target="_blank" rel="noopener">WHY THIS MATTERS</a>
+      </div>
+    </div>
+
+        <div class="zone-banner zone-banner--compact zone-banner--attention" id="ns-attention-banner" role="status" data-ext-banner>
           <div class="zone-banner__icon" aria-hidden="true">
             <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Attention">
               <path d="M24 6L44 40H4L24 6z" fill="#F5C518" stroke="#E6A100" stroke-width="2" stroke-linejoin="round"/>
@@ -847,10 +889,10 @@
             </svg>
           </div>
           <div class="zone-banner__body">
-            <h3 class="zone-banner__title">Update your name servers to activate Account Manager DNS</h3>
+            <h3 class="zone-banner__title">Your DNS records aren't active yet</h3>
             <p class="zone-banner__text">
-              Your domain is currently pointing to different name servers, so the DNS zone in Account Manager is not in effect.
-              To use Account Manager DNS for <strong>thereisagame.com</strong>, update your name servers to ones offered by Crazy Domains.
+              Your domain uses name servers from another provider, so DNS records saved in Account Manager aren't live.
+              To use them, change your name servers to: <strong>ns1.crazydomains.com</strong>, <strong>ns2.crazydomains.com</strong>
             </p>
           </div>
           <div class="zone-banner__actions">
@@ -1147,5 +1189,17 @@
     })();
   </script>
 
+<script>
+  (function () {
+    if (location.hash !== '#syrahost') return;
+    document.querySelectorAll('.js-ext-banner, [data-ext-banner]').forEach(function (el) { el.style.display = 'none'; });
+    document.querySelectorAll('.js-syra-banner').forEach(function (el) { el.style.display = 'flex'; });
+    var rows = document.querySelectorAll('#view-ns table.ns tbody tr');
+    ['ns1.syrahost.com', 'ns2.syrahost.com'].forEach(function (h, i) {
+      var cells = rows[i] && rows[i].querySelectorAll('td');
+      if (cells && cells[1]) cells[1].textContent = h;
+    });
+  })();
+</script>
 </body>
 </html>
